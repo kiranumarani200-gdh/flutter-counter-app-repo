@@ -1,37 +1,30 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const CalculatorPage(),
+      home: CounterPage(),
     );
   }
 }
 
-class CalculatorPage extends StatefulWidget {
-  const CalculatorPage({super.key});
-
+class CounterPage extends StatefulWidget {
   @override
-  State<CalculatorPage> createState() => _CalculatorPageState();
+  State<CounterPage> createState() => _CounterPageState();
 }
 
-class _CalculatorPageState extends State<CalculatorPage> {
-  final TextEditingController num1 = TextEditingController();
-  final TextEditingController num2 = TextEditingController();
+class _CounterPageState extends State<CounterPage> {
+  int count = 0;
 
-  double result = 0;
-
-  void add() {
+  void increase() {
     setState(() {
-      result = double.parse(num1.text) + double.parse(num2.text);
+      count++;
     });
   }
 
@@ -39,38 +32,17 @@ class _CalculatorPageState extends State<CalculatorPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Simple Calculator"),
+        title: Text("Counter App"),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            TextField(
-              controller: num1,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: "First Number",
-              ),
-            ),
-            TextField(
-              controller: num2,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: "Second Number",
-              ),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: add,
-              child: const Text("Add"),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              "Result: $result",
-              style: const TextStyle(fontSize: 24),
-            ),
-          ],
+      body: Center(
+        child: Text(
+          "$count",
+          style: TextStyle(fontSize: 40),
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: increase,
+        child: Icon(Icons.add),
       ),
     );
   }
